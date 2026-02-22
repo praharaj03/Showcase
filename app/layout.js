@@ -1,0 +1,17 @@
+// app/layout.js
+import "./globals.css";
+
+export const metadata = {
+  title: "Abhisek Praharaj | Portfolio",
+  description: "Showcasing my web development projects",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body className="bg-black text-white">
+        {children}
+      </body>
+    </html>
+  );
+}
