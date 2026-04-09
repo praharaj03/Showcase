@@ -4,10 +4,10 @@ export default function Footer() {
       <p>© 2026 Abhisek Praharaj. All rights reserved.</p>
 
       <div className="flex justify-center gap-6 mt-4">
-        <a href="https://github.com/yourusername" className="hover:text-white">
+        <a href="https://github.com/praharaj03" className="hover:text-white">
           GitHub
         </a>
-        <a href="https://linkedin.com/in/yourusername" className="hover:text-white">
+        <a href="https://linkedin.com/in/praharajabhisek" className="hover:text-white">
           LinkedIn
         </a>
       </div>
