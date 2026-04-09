@@ -12,6 +12,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className="bg-black text-white">
         {children}
+        <Analytics />
       </body>
     </html>
   );
