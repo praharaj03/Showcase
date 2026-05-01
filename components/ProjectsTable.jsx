@@ -67,9 +67,22 @@ function TechBadge({ name }) {
   );
 }
 
+function ComingSoonPopup({ onClose }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={onClose}>
+      <div className="bg-zinc-900 border border-white/10 rounded-xl px-8 py-6 text-center shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <p className="text-white text-lg font-semibold">This feature will be added later.</p>
+        <button onClick={onClose} className="mt-4 text-sm text-gray-400 hover:text-white transition">Dismiss</button>
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectsTable() {
+  const [popup, setPopup] = useState(false);
   return (
     <section id="projects" className="py-24 bg-black px-6">
+      {popup && <ComingSoonPopup onClose={() => setPopup(false)} />}
       <div className="max-w-6xl mx-auto">
         <h2 className="text-white text-4xl font-bold mb-12">
           Projects
@@ -110,13 +123,12 @@ export default function ProjectsTable() {
                     </a>
                   </td>
                   <td>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      className="text-green-400 hover:underline"
+                    <button
+                      onClick={() => setPopup(true)}
+                      className="text-green-400/40 cursor-pointer"
                     >
                       Code
-                    </a>
+                    </button>
                   </td>
                 </tr>
               ))}
