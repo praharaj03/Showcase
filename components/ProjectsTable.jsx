@@ -52,17 +52,20 @@ function TechBadge({ name }) {
   const entry = techIconMap[techAliases[normalizedName] ?? normalizedName];
 
   return (
-    <span className="group relative inline-flex items-center gap-1.5 cursor-default">
+    <span
+      className="group relative inline-flex items-center gap-1.5 cursor-default"
+      title={name}
+    >
       {entry && (
         <span
-          className="text-base sm:hidden"
+          className="inline-flex text-base sm:hidden"
           style={{ color: entry.color }}
           aria-hidden="true"
         >
           {entry.icon}
         </span>
       )}
-      <span className="transition-all duration-300 group-hover:scale-90 group-hover:opacity-0">
+      <span className="hidden transition-all duration-300 group-hover:scale-90 group-hover:opacity-0 sm:inline">
         {name}
       </span>
       {entry && (
@@ -114,7 +117,7 @@ export default function ProjectsTable() {
             respectReducedMotion
           />
           <div
-            className="inline-flex rounded-lg border border-white/10 bg-white/[0.03] p-1"
+            className="hidden rounded-lg border border-white/10 bg-white/[0.03] p-1 sm:inline-flex"
             role="group"
             aria-label="Project view"
           >
@@ -148,10 +151,8 @@ export default function ProjectsTable() {
         </div>
 
         <div
-          className={`grid gap-4 ${
-            viewMode === "grid"
-              ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-              : "grid-cols-1"
+          className={`grid grid-cols-1 gap-4 ${
+            viewMode === "grid" ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-1"
           }`}
         >
           {projects.map((project) => (
@@ -171,10 +172,13 @@ export default function ProjectsTable() {
                 <div className={`mt-4 flex-1 ${
                   viewMode === "list" ? "sm:mt-0" : ""
                 }`}>
-                  <p className="mb-2 text-xs font-medium uppercase tracking-wider text-gray-500">
+                  <p className="mb-2 hidden text-xs font-medium uppercase tracking-wider text-gray-500 sm:block">
                     Tech Stack
                   </p>
-                  <div className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-gray-400">
+                  <div
+                    className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-gray-400"
+                    aria-label={`Technologies: ${project.tech}`}
+                  >
                     {project.tech.split(", ").map((tech) => (
                       <TechBadge key={tech} name={tech} />
                     ))}
