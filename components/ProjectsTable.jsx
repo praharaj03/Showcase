@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { projects } from "@/lib/projects";
 import {
   SiNextdotjs, SiReact, SiTailwindcss, SiAppwrite, SiClerk,
@@ -9,9 +9,11 @@ import {
   SiTypescript,
 } from "react-icons/si";
 import { FaHtml5, FaCss3Alt, FaJs } from "react-icons/fa";
-import { FiGrid, FiList, FiX } from "react-icons/fi";
+import { FiGrid, FiList } from "react-icons/fi";
 import { VscTerminal } from "react-icons/vsc";
 import TiltedCard from "@/components/ui/TiltedCard";
+import SwipeToast from "@/components/ui/SwipeToast";
+import Shuffle from "@/components/ui/Shuffle";
 
 const techIconMap = {
   "next.js":           { icon: <SiNextdotjs />,     color: "#ffffff" },
@@ -81,37 +83,36 @@ export default function ProjectsTable() {
   const [toastVersion, setToastVersion] = useState(0);
   const [viewMode, setViewMode] = useState("grid");
 
-  useEffect(() => {
-    if (!showCodeToast) return;
-
-    const timeout = setTimeout(() => setShowCodeToast(false), 4000);
-    return () => clearTimeout(timeout);
-  }, [showCodeToast, toastVersion]);
-
   return (
-    <section id="projects" className="py-24 bg-black px-6">
+    <section id="projects" className="bg-transparent px-6 py-24">
       {showCodeToast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 flex max-w-[calc(100vw-3rem)] items-center gap-4 rounded-xl border border-white/10 bg-zinc-900 px-5 py-4 text-sm text-white shadow-xl"
-        >
-          <a href="#contact" className="font-medium hover:text-green-400">
-            Contact Abhisek for code
-          </a>
-          <button
-            type="button"
-            onClick={() => setShowCodeToast(false)}
-            aria-label="Dismiss notification"
-            className="text-gray-400 transition hover:text-white"
-          >
-            <FiX aria-hidden="true" />
-          </button>
-        </div>
+        <SwipeToast
+          key={toastVersion}
+          title={
+            <a href="#contact" className="hover:text-green-400">
+              Contact Abhisek for code
+            </a>
+          }
+          duration={4000}
+          pauseOnHover
+          closeButton
+          onClose={() => setShowCodeToast(false)}
+        />
       )}
       <div className="max-w-6xl mx-auto">
         <div className="mb-12 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-white text-4xl font-bold">Projects</h2>
+          <Shuffle
+            text="Projects"
+            className="text-white text-4xl font-bold"
+            tag="h2"
+            textAlign="left"
+            animationMode="evenodd"
+            duration={0.35}
+            shuffleTimes={2}
+            triggerOnce
+            triggerOnHover
+            respectReducedMotion
+          />
           <div
             className="inline-flex rounded-lg border border-white/10 bg-white/[0.03] p-1"
             role="group"

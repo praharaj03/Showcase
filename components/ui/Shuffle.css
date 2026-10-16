@@ -1,0 +1,18 @@
+.shuffle-parent {
+  display: inline-block;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1;
+}
+
+.shuffle-char {
+  display: inline-block;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shuffle-char {
+    will-change: auto;
+  }
+}

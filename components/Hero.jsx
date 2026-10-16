@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BackgroundGradientAnimation } from "@/components/ui/background-gradient-animation";
 
 const lines = [
   "I design and develop scalable web applications focused on performance.",
@@ -42,13 +41,11 @@ function TypewriterLines() {
 
 export default function Hero() {
   return (
-    <BackgroundGradientAnimation>
-      <section className="min-h-screen flex flex-col justify-center items-center text-center px-6">
-        <h1 className="text-5xl md:text-7xl font-bold">
-          Building Real World Web Applications
-        </h1>
-        <TypewriterLines />
-      </section>
-    </BackgroundGradientAnimation>
+    <section className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center">
+      <h1 className="text-5xl font-bold md:text-7xl">
+        Building Real World Web Applications
+      </h1>
+      <TypewriterLines />
+    </section>
   );
 }

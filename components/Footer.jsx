@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="bg-black border-t border-white/10 py-10 text-center text-gray-500">
+    <footer className="border-t border-white/10 bg-transparent py-10 text-center text-gray-500">
       <p>© 2026 Abhisek Praharaj. All rights reserved.</p>
 
       <div className="flex justify-center gap-6 mt-4">
