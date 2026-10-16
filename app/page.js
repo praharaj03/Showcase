@@ -4,21 +4,20 @@ import Hero from "@/components/Hero";
 import ProjectsTable from "@/components/ProjectsTable";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import Lightfall from "@/components/ui/Lightfall";
+import Aurora from "@/components/ui/Aurora";
 
 export default function Home() {
   return (
     <>
       <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
-        <Lightfall
-          colors={["#ffffff", "#a78bfa", "#60a5fa"]}
-          backgroundColor="#7c3aed"
-          speed={0.2}
-          streakCount={5}
-          backgroundGlow={0.08}
-          bloom={0.25}
+        <Aurora
+          colorStops={["#5227FF", "#7cff67", "#5227FF"]}
+          amplitude={1}
+          blend={0.5}
+          height={0.45}
+          speed={1}
+          glow={0.6}
           mouseInteraction
-          holdToWarp
           intro
         />
       </div>
