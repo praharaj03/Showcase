@@ -1,0 +1,32 @@
+.tilted-card {
+  height: 100%;
+  perspective: 800px;
+}
+
+.tilted-card__body {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+  will-change: transform;
+}
+
+.tilted-card__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--tilt-glare-x, 50%) var(--tilt-glare-y, 50%),
+    rgba(255, 255, 255, var(--tilt-glare, 0)) 0,
+    transparent 65%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilted-card__body {
+    transition: none;
+  }
+}
