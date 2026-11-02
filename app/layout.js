@@ -11,7 +11,21 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   title: "Abhisek Praharaj | Portfolio",
-  description: "Showcasing my web development projects",
+  description: "Explore Abhisek Praharaj's web development portfolio, featured projects, and experience.",
+  keywords: ["Abhisek Praharaj", "web developer", "portfolio", "web development projects"],
+  icons: { icon: "/icon.svg" },
+  openGraph: {
+    title: "Abhisek Praharaj | Portfolio",
+    description: "Explore featured web development projects and experience.",
+    siteName: "Abhisek Praharaj Portfolio",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Abhisek Praharaj | Portfolio",
+    description: "Explore featured web development projects and experience.",
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }) {
