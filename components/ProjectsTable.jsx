@@ -187,14 +187,16 @@ export default function ProjectsTable() {
                 <div className={`mt-5 flex items-center gap-5 border-t border-white/10 pt-4 text-sm ${
                   viewMode === "list" ? "sm:mt-0 sm:shrink-0 sm:border-0 sm:pt-0" : ""
                 }`}>
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-blue-400 hover:underline"
-                  >
-                    Live
-                  </a>
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-blue-400 hover:underline"
+                    >
+                      Live
+                    </a>
+                  )}
                   <button
                     onClick={() => {
                       setShowCodeToast(true);
