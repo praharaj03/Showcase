@@ -83,6 +83,7 @@ function TechBadge({ name }) {
 
 export default function ProjectsTable() {
   const [showCodeToast, setShowCodeToast] = useState(false);
+  const [showMaintenanceToast, setShowMaintenanceToast] = useState(false);
   const [toastVersion, setToastVersion] = useState(0);
   const [viewMode, setViewMode] = useState("grid");
 
@@ -100,6 +101,17 @@ export default function ProjectsTable() {
           pauseOnHover
           closeButton
           onClose={() => setShowCodeToast(false)}
+        />
+      )}
+      {showMaintenanceToast && (
+        <SwipeToast
+          key={`maintenance-${toastVersion}`}
+          title="Discord 2.0 is under maintenance"
+          description="The live demo is temporarily unavailable. Please check back later."
+          duration={5000}
+          pauseOnHover
+          closeButton
+          onClose={() => setShowMaintenanceToast(false)}
         />
       )}
       <div className="max-w-6xl mx-auto">
@@ -187,7 +199,18 @@ export default function ProjectsTable() {
                 <div className={`mt-5 flex items-center gap-5 border-t border-white/10 pt-4 text-sm ${
                   viewMode === "list" ? "sm:mt-0 sm:shrink-0 sm:border-0 sm:pt-0" : ""
                 }`}>
-                  {project.live && (
+                  {project.live && (project.name === "Discord 2.0" ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowMaintenanceToast(true);
+                        setToastVersion((version) => version + 1);
+                      }}
+                      className="cursor-pointer text-blue-400 hover:underline"
+                    >
+                      Live
+                    </button>
+                  ) : (
                     <a
                       href={project.live}
                       target="_blank"
@@ -196,7 +219,7 @@ export default function ProjectsTable() {
                     >
                       Live
                     </a>
-                  )}
+                  ))}
                   <button
                     onClick={() => {
                       setShowCodeToast(true);
