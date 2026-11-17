@@ -199,7 +199,7 @@ export default function ProjectsTable() {
                 <div className={`mt-5 flex items-center gap-5 border-t border-white/10 pt-4 text-sm ${
                   viewMode === "list" ? "sm:mt-0 sm:shrink-0 sm:border-0 sm:pt-0" : ""
                 }`}>
-                  {project.live && (["Discord 2.0", "Prepwise"].includes(project.name) ? (
+                  {project.live && (project.name === "Discord 2.0" ? (
                     <button
                       type="button"
                       onClick={() => {
