@@ -83,6 +83,7 @@ function TechBadge({ name }) {
 
 export default function ProjectsTable() {
   const [showCodeToast, setShowCodeToast] = useState(false);
+  const [maintenanceProject, setMaintenanceProject] = useState(null);
   const [toastVersion, setToastVersion] = useState(0);
   const [viewMode, setViewMode] = useState("grid");
 
@@ -100,6 +101,17 @@ export default function ProjectsTable() {
           pauseOnHover
           closeButton
           onClose={() => setShowCodeToast(false)}
+        />
+      )}
+      {maintenanceProject && (
+        <SwipeToast
+          key={`maintenance-${toastVersion}`}
+          title={`${maintenanceProject} is under maintenance`}
+          description="The live demo is temporarily unavailable. Please check back later."
+          duration={5000}
+          pauseOnHover
+          closeButton
+          onClose={() => setMaintenanceProject(null)}
         />
       )}
       <div className="max-w-6xl mx-auto">
@@ -187,14 +199,27 @@ export default function ProjectsTable() {
                 <div className={`mt-5 flex items-center gap-5 border-t border-white/10 pt-4 text-sm ${
                   viewMode === "list" ? "sm:mt-0 sm:shrink-0 sm:border-0 sm:pt-0" : ""
                 }`}>
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-blue-400 hover:underline"
-                  >
-                    Live
-                  </a>
+                  {project.live && (project.name === "Discord 2.0" ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMaintenanceProject(project.name);
+                        setToastVersion((version) => version + 1);
+                      }}
+                      className="cursor-pointer text-blue-400 hover:underline"
+                    >
+                      Live
+                    </button>
+                  ) : (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-blue-400 hover:underline"
+                    >
+                      Live
+                    </a>
+                  ))}
                   <button
                     onClick={() => {
                       setShowCodeToast(true);
